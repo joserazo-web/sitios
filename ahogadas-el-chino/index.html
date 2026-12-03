@@ -6,7 +6,7 @@
 <title>Ahogadas el Chino</title>
 <meta name="description" content="Tortas ahogadas y tacos dorados de barrio en Guadalajara. Pide a domicilio por WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 /* VOICE: de barrio, tapatío, con ganas — un puesto que grita desde la banqueta
    IDEA: rótulo pintado a mano de puesto de tortas ahogadas
@@ -133,6 +133,31 @@ textarea{min-height:76px;resize:vertical}
 .wa-float svg{width:36px;height:36px;fill:#fff}
 @keyframes wapop{0%,100%{transform:scale(1)}8%{transform:scale(1.14) rotate(-6deg)}16%{transform:scale(1)}}
 @media(min-width:520px){.wa-float{right:calc(50% - 220px + 14px)}}
+
+/* CARRUSEL AUTO */
+.rail.nat img{aspect-ratio:auto;height:auto;max-height:460px;object-fit:contain;background:#fff}
+.rail.nat figure{flex-basis:84%}
+.rev{background:var(--cream)}
+/* RADAR */
+.radar{background:#0b0b0b;color:var(--y);border-top:6px solid var(--r)}
+.radar .title{box-shadow:0 6px 0 var(--rd)}
+.radar label{color:var(--y);font-family:"Share Tech Mono",monospace;letter-spacing:.04em}
+.scope{position:relative;width:min(100%,340px);aspect-ratio:1;margin:8px auto 18px;border-radius:50%;border:3px solid var(--y);background:radial-gradient(circle,rgba(255,204,0,.14),rgba(0,0,0,.92) 72%);overflow:hidden;box-shadow:0 0 0 6px #0b0b0b,0 0 0 9px var(--y2),0 0 44px rgba(255,204,0,.28)}
+.scope::before,.scope::after{content:"";position:absolute;background:rgba(255,204,0,.35)}
+.scope::before{left:0;right:0;top:50%;height:1px}.scope::after{top:0;bottom:0;left:50%;width:1px}
+.ring{position:absolute;left:50%;top:50%;border:1px solid rgba(255,204,0,.5);border-radius:50%;transform:translate(-50%,-50%)}
+.ring span{position:absolute;top:3px;left:50%;transform:translateX(-50%);font:12px "Share Tech Mono",monospace;color:var(--y);background:#0b0b0b;padding:0 3px}
+.sweep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(255,204,0,.65) 360deg);animation:spin 4s linear infinite}
+.me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:2}
+.me i{display:block;width:14px;height:14px;margin:0 auto 3px;border-radius:50%;background:var(--r);box-shadow:0 0 0 4px rgba(215,25,31,.35),0 0 16px var(--r)}
+.me b{font:12px "Share Tech Mono",monospace;color:#fff;background:#0b0b0b;padding:1px 4px;white-space:nowrap}
+.blip{position:absolute;width:11px;height:11px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--r);box-shadow:0 0 12px 3px rgba(215,25,31,.8);animation:blip 4s ease-out infinite}
+.blip em{position:absolute;left:14px;top:-4px;font:11px "Share Tech Mono",monospace;font-style:normal;color:#fff;white-space:nowrap;text-shadow:0 0 3px #000}
+@keyframes blip{0%,100%{opacity:.15}8%{opacity:1}60%{opacity:.25}}
+.hud{font:14px/1.6 "Share Tech Mono",monospace;text-align:center;margin:0 0 6px;color:var(--y);letter-spacing:.03em}
+.hud b{color:#fff}
+.radar input{border-color:var(--y);background:#161616;color:#fff}
+.radar .btn{margin-top:14px;width:100%}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -162,7 +187,28 @@ textarea{min-height:76px;resize:vertical}
 <section class="band gal" id="fotos" hidden>
   <div class="wrap">
     <h2 class="title">Así se ve</h2>
-    <div class="rail" id="rail"></div>
+    <div class="rail auto" id="rail"></div>
+  </div>
+</section>
+
+<section class="band rev" id="reviews" hidden>
+  <div class="wrap">
+    <h2 class="title">Lo que dicen</h2>
+    <div class="rail auto nat" id="railRev"></div>
+  </div>
+</section>
+
+<section class="band radar" id="radar">
+  <div class="wrap">
+    <h2 class="title">Radar de entrega</h2>
+    <div class="scope" id="scope" role="img" aria-label="Radar con la zona de entrega del Chino">
+      <div class="sweep"></div>
+      <div class="me"><i></i><b>EL CHINO</b></div>
+    </div>
+    <p class="hud" id="hud"></p>
+    <label for="colonia">¿Llegamos a tu colonia?</label>
+    <input id="colonia" placeholder="Escribe tu colonia" autocomplete="off">
+    <a class="btn wa send" id="chk" href="#" target="_blank" rel="noopener">Checar con el Chino</a>
   </div>
 </section>
 
@@ -256,11 +302,55 @@ $("#list").innerHTML = MENU.map(c => `<h3 class="cat">${c.cat}</h3>` + c.items.m
     </div>
   </div>`).join("")).join("");
 
-const FOTOS = [   // fotos subidas a esta carpeta: {f:"nombre.jpg", t:"pie de foto"}
+const RADIO_KM = 3;                       // alcance de entrega (km) — ajustar al real
+const COLONIAS = [                        // puntos del radar: {n:"Colonia", a:ángulo 0-360, d:distancia 0-1}
 ];
-if (FOTOS.length) {
-  $("#rail").innerHTML = FOTOS.map(p => `<figure><img src="${p.f}" alt="${p.t || "Ahogadas el Chino"}" loading="lazy">${p.t ? `<figcaption>${p.t}</figcaption>` : ""}</figure>`).join("");
-  $("#fotos").hidden = false;
+/* Fotos y reseñas: basta con subir imágenes numeradas 1.jpg, 2.jpg… a las carpetas fotos/ y reviews/ (minúsculas) */
+const probe = dir => new Promise(res => {
+  const out = [], exts = ["jpg","jpeg","png","webp","JPG","PNG","JPEG"];
+  const tryN = n => { if (n > 24) return res(out); let i = 0;
+    const tryE = () => { if (i >= exts.length) return res(out);
+      const src = `${dir}/${n}.${exts[i++]}`, im = new Image();
+      im.onload = () => { out.push(src); tryN(n + 1); }; im.onerror = tryE; im.src = src; };
+    tryE(); };
+  tryN(1);
+});
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function carousel(rail) {
+  if (still) return;
+  let pause = false;
+  ["pointerdown","touchstart","mouseenter","focusin"].forEach(k => rail.addEventListener(k, () => pause = true));
+  ["mouseleave","focusout"].forEach(k => rail.addEventListener(k, () => pause = false));
+  rail.addEventListener("touchend", () => setTimeout(() => pause = false, 4000));
+  setInterval(() => {
+    if (pause) return;
+    const f = rail.firstElementChild; if (!f) return;
+    const step = f.getBoundingClientRect().width + 12;
+    if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8) rail.scrollTo({left: 0, behavior: "smooth"});
+    else rail.scrollBy({left: step, behavior: "smooth"});
+  }, 3200);
+}
+async function fill(dir, railId, secId, alt) {
+  const srcs = await probe(dir); if (!srcs.length) return;
+  $(railId).innerHTML = srcs.map(s => `<figure><img src="${s}" alt="${alt}" loading="lazy"></figure>`).join("");
+  $(secId).hidden = false; carousel($(railId));
+}
+fill("fotos", "#rail", "#fotos", "Foto de Ahogadas el Chino");
+fill("reviews", "#railRev", "#reviews", "Reseña de un cliente");
+
+/* Radar */
+{
+  const sc = $("#scope"), R = RADIO_KM;
+  sc.insertAdjacentHTML("afterbegin", [1/3, 2/3, 1].map(f => `<div class="ring" style="width:${f * 96}%;height:${f * 96}%"><span>${+(R * f).toFixed(1)} km</span></div>`).join(""));
+  const pts = COLONIAS.length ? COLONIAS : [{a:35,d:.45},{a:120,d:.7},{a:200,d:.35},{a:290,d:.8},{a:330,d:.55}];
+  sc.insertAdjacentHTML("beforeend", pts.map((p, i) => {
+    const r = p.d * 48, x = 50 + r * Math.sin(p.a * Math.PI / 180), y = 50 - r * Math.cos(p.a * Math.PI / 180);
+    return `<div class="blip" style="left:${x}%;top:${y}%;animation-delay:${(p.a / 360) * 4}s">${p.n ? `<em>${p.n}</em>` : ""}</div>`;
+  }).join(""));
+  $("#hud").innerHTML = `ZONA DE ENTREGA<br>ALCANCE: <b>${R} KM</b> · ESTATUS: <b>ACTIVO</b>`;
+  const col = $("#colonia"), chk = $("#chk");
+  const link = () => chk.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`¡Hola Chino! ¿Llegan a ${col.value.trim() || "mi colonia"}?`);
+  col.addEventListener("input", link); link();
 }
 $("#waFloat").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Hola Chino! Quiero hacer un pedido.");
 
