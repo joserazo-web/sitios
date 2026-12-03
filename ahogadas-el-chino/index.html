@@ -115,9 +115,9 @@ textarea{min-height:76px;resize:vertical}
 
 /* HERO VIDEO */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.hero{position:relative;overflow:hidden;background:var(--y);min-height:0;display:block;padding:0;text-align:left;aspect-ratio:480/854;max-height:calc(100svh - 76px)}
+.hero{position:relative;overflow:hidden;background:var(--y);min-height:0;display:block;padding:0;text-align:left;}
 .hero::after{content:"";position:absolute;inset:auto 0 0;height:34px;background:var(--r);clip-path:polygon(0 55%,8% 40%,18% 58%,30% 38%,44% 60%,58% 36%,72% 58%,86% 40%,100% 56%,100% 100%,0 100%);z-index:2}
-.hero video{width:100%;height:100%;display:block;object-fit:cover}
+.hero video{width:100%;height:auto;display:block}
 .hero .snd{position:absolute;z-index:3;left:50%;bottom:48px;transform:translateX(-50%);white-space:nowrap;min-height:48px;padding:0 18px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-family:"Lilita One";font-size:18px;box-shadow:3px 3px 0 var(--ink);animation:pulse 1.6s ease-in-out infinite}
 .hero .snd.on{animation:none;left:12px;transform:none;min-height:44px;font-size:16px;padding:0 14px}
 @keyframes pulse{50%{transform:translateX(-50%) scale(1.07)}}
@@ -235,7 +235,7 @@ textarea{min-height:76px;resize:vertical}
 <nav class="bar" aria-label="Accesos rápidos">
   <a href="#llegar">Cómo llegar</a>
   <a href="#menu" class="mid">Menú</a>
-  <button type="button" data-open>A domicilio<span class="badge" id="badge">0</span></button>
+  <button type="button" data-open>Pedir<span class="badge" id="badge">0</span></button>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
@@ -243,12 +243,19 @@ textarea{min-height:76px;resize:vertical}
     <div class="ph"><h2 id="sheetT">Tu pedido</h2><button class="x" type="button" id="close" aria-label="Cerrar">✕</button></div>
     <div id="summary"></div>
     <form id="form" novalidate>
+      <label>¿Cómo lo quieres?</label>
+      <div class="pay" id="modo">
+        <label><input type="radio" name="modo" value="A domicilio" checked> A domicilio</label>
+        <label><input type="radio" name="modo" value="Recoger en restaurante"> Recoger en restaurante</label>
+      </div>
       <label for="fName">Tu nombre</label>
       <input id="fName" autocomplete="name" placeholder="¿A nombre de quién?">
+      <div id="domBox">
       <label for="fAddr">Dirección de entrega</label>
       <input id="fAddr" autocomplete="street-address" placeholder="Calle, número y colonia">
       <label for="fRef">Referencias</label>
       <input id="fRef" placeholder="Entre calles, color de casa…">
+      </div>
       <label>¿Cómo pagas?</label>
       <div class="pay">
         <label><input type="radio" name="pay" value="Efectivo" checked> Efectivo</label>
@@ -258,7 +265,7 @@ textarea{min-height:76px;resize:vertical}
       <textarea id="fNote" placeholder="Ej. 2 bien ahogadas, 1 media ahogada, sin cebolla"></textarea>
       <p class="err" id="err" role="alert"></p>
       <a class="btn wa send" id="send" href="#" target="_blank" rel="noopener">Mandar pedido por WhatsApp</a>
-      <p class="note">El envío y el tiempo de entrega te los confirmamos por WhatsApp.</p>
+      <p class="note" id="modoNote">El envío y el tiempo de entrega te los confirmamos por WhatsApp.</p>
     </form>
   </div>
 </div>
@@ -266,8 +273,8 @@ textarea{min-height:76px;resize:vertical}
 <script>
 {
 /* ====== DATOS DEL NEGOCIO (editar aquí) ====== */
-const WA = "523300000000";              // WhatsApp con 52 + 10 dígitos, sin espacios
-const PHONE_TXT = "33 0000 0000";
+const WA = "523327025813";              // WhatsApp con 52 + 10 dígitos, sin espacios
+const PHONE_TXT = "33 2702 5813";
 const ADDRESS = "Dirección por confirmar, sur de Guadalajara";
 const HOURS = "Horario por confirmar";
 const MAPS = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Ahogadas el Chino Guadalajara");
@@ -349,10 +356,10 @@ fill("reviews", "#railRev", "#reviews", "Reseña de un cliente");
   }).join(""));
   $("#hud").innerHTML = `ZONA DE ENTREGA<br>ALCANCE: <b>${R} KM</b> · ESTATUS: <b>ACTIVO</b>`;
   const col = $("#colonia"), chk = $("#chk");
-  const link = () => chk.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`¡Hola Chino! ¿Llegan a ${col.value.trim() || "mi colonia"}?`);
+  const link = () => chk.href = `https://wa.me/${WA}?text=` + encodeURIComponent(`¡Qué onda mi Chino! ¿Llegan a ${col.value.trim() || "mi colonia"}?`);
   col.addEventListener("input", link); link();
 }
-$("#waFloat").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Hola Chino! Quiero hacer un pedido.");
+$("#waFloat").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Quiero hacer un pedido.");
 
 /* Video hero: intenta con sonido; si el navegador lo bloquea, arranca mudo y se activa en el primer toque */
 const v = $("#vid"), sb = $("#snd");
@@ -367,7 +374,7 @@ sb.onclick = () => { if (v.muted) unmute(); else { v.muted = true; label(); } };
 $("#addr").textContent = ADDRESS;
 $("#hours").textContent = HOURS;
 $("#mapsBtn").href = MAPS;
-$("#waCall").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Hola Chino! Tengo una pregunta:");
+$("#waCall").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Tengo una pregunta:");
 $("#phoneTxt").textContent = "WhatsApp: " + PHONE_TXT;
 
 const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
@@ -391,15 +398,22 @@ function paint() {
   buildLink();
 }
 
+const modo = () => document.querySelector('input[name="modo"]:checked').value;
+const isDom = () => modo() === "A domicilio";
+function syncModo() {
+  $("#domBox").hidden = !isDom();
+  $("#modoNote").textContent = isDom() ? "El envío y el tiempo de entrega te los confirmamos por WhatsApp." : "Te avisamos por WhatsApp cuando esté listo para recoger.";
+}
 function buildLink() {
   const lines = all.filter(i => cart[i.id]).map(i => `• ${cart[i.id]} × ${i.n} — ${money(cart[i.id] * i.p)}`);
   const pay = document.querySelector('input[name="pay"]:checked').value;
   const msg = [
-    "¡Hola Chino! Quiero pedir a domicilio:", "", ...lines, "",
+    "¡Qué onda mi Chino! Quiero hacer un pedido:", "", ...lines, "",
     `*Total: ${money(total())}*`, "",
     `Nombre: ${$("#fName").value.trim()}`,
-    `Dirección: ${$("#fAddr").value.trim()}`,
-    $("#fRef").value.trim() ? `Referencias: ${$("#fRef").value.trim()}` : "",
+    `Entrega: ${modo()}`,
+    isDom() ? `Dirección: ${$("#fAddr").value.trim()}` : "",
+    isDom() && $("#fRef").value.trim() ? `Referencias: ${$("#fRef").value.trim()}` : "",
     `Pago: ${pay}`,
     $("#fNote").value.trim() ? `Notas: ${$("#fNote").value.trim()}` : ""
   ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
@@ -424,13 +438,13 @@ $("#close").onclick = close;
 sheet.addEventListener("click", e => { if (e.target === sheet) close(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 
-$("#form").addEventListener("input", buildLink);
+$("#form").addEventListener("input", () => { syncModo(); buildLink(); });
 $("#form").addEventListener("submit", e => e.preventDefault());
 $("#send").addEventListener("click", e => {
   let m = "";
   if (!count()) m = "Escoge al menos algo del menú.";
   else if (!$("#fName").value.trim()) m = "Falta tu nombre.";
-  else if (!$("#fAddr").value.trim()) m = "Falta la dirección de entrega.";
+  else if (isDom() && !$("#fAddr").value.trim()) m = "Falta la dirección de entrega.";
   $("#err").textContent = m;
   if (m) { e.preventDefault(); return; }
   buildLink();
@@ -439,6 +453,7 @@ $("#send").addEventListener("click", e => {
 try { const s = JSON.parse(localStorage.getItem("chino-cart") || "{}"); for (const i of all) if (s[i.id] > 0) cart[i.id] = s[i.id]; } catch (_) {}
 const save = () => { try { localStorage.setItem("chino-cart", JSON.stringify(cart)); } catch (_) {} };
 document.addEventListener("click", save);
+syncModo();
 paint();
 }
 </script>
