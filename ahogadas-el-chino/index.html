@@ -138,14 +138,19 @@ textarea{min-height:76px;resize:vertical}
 .rail.nat img{aspect-ratio:auto;height:auto;max-height:460px;object-fit:contain;background:#fff}
 .rail.nat figure{flex-basis:84%}
 .rev{background:var(--cream)}
-.rail.rv{align-items:stretch}
-.rcard{flex:0 0 84%;scroll-snap-align:center;background:#fff;border:3px solid var(--ink);border-radius:18px;box-shadow:5px 5px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px}
-.rcard .who{font-family:"Lilita One";font-size:20px;line-height:1.1}
-.rcard .meta{font-size:13px;color:#6b3a1f;margin-top:-4px}
-.rcard .stars{color:var(--r);font-size:18px;letter-spacing:2px}
-.rcard p{margin:0;font-size:16px}
-.rcard .own{margin-top:auto;background:#ffe680;border-radius:12px;padding:10px 12px;font-size:14px}
-.rcard .own b{display:block;font-family:"Lilita One";font-weight:400;font-size:15px;color:var(--rd)}
+.rev{padding:28px 0 32px}
+.rvhead,.rvgo{padding:0 max(5vw,16px)}
+.rev .title{font-size:clamp(32px,9vw,44px);margin-bottom:12px}
+.rev .lead{margin:0 0 14px;font-size:15px}
+.mq{overflow:hidden;width:100%}
+.track{display:flex;gap:10px;width:max-content;padding:4px 0 10px;animation:mq 60s linear infinite}
+.mq:hover .track,.mq:active .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+.rcard{flex:0 0 250px;background:#fff;border:3px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.rcard .who{font-family:"Lilita One";font-size:16px;line-height:1.1}
+.rcard .meta{font-size:12px;color:#6b3a1f}
+.rcard p{margin:2px 0 0;font-size:14px;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.mq{overflow-x:auto}.track{animation:none}}
 /* RADAR */
 .radar{background:#0b0b0b;color:var(--y);border-top:6px solid var(--r)}
 .radar .title{box-shadow:0 6px 0 var(--rd)}
@@ -200,12 +205,12 @@ textarea{min-height:76px;resize:vertical}
 </section>
 
 <section class="band rev" id="reviews">
-  <div class="wrap">
+  <div class="rvhead">
     <h2 class="title">Lo que dicen</h2>
     <p class="lead">Reseñas de clientes en Google Maps.</p>
-    <div class="rail auto rv" id="railRev"></div>
-    <div class="go"><a class="btn" id="gmaps" href="#" target="_blank" rel="noopener">Ver más reseñas en Google</a></div>
   </div>
+  <div class="mq" id="mq"><div class="track" id="track"></div></div>
+  <div class="go rvgo"><a class="btn" id="gmaps" href="#" target="_blank" rel="noopener">Ver más reseñas en Google</a></div>
 </section>
 
 <section class="band radar" id="radar">
@@ -357,48 +362,43 @@ const REVIEWS = [
  {
   "n": "Luis Fernando Borbolla Bonomi",
   "m": "Local Guide · 335 reseñas",
-  "t": "La experiencia empieza desde la recepción, el local limpio con excelente espacio, equipales para poder disfrutar tu torta cómodamente, atención rápida, desde la llegada, la salsa especiada, donde es muy agradable al olfato, invitando a…",
-  "r": "¡Muchas gracias, Luis Fernando! Que gusto que hayas disfrutado la experiencia completa, desde la atención hasta la salsa, que es la receta de la familia y nuestro mayor orgullo. Nos alegra que te hayan gustado los equipales, el plato de…"
+  "t": "La experiencia empieza desde la recepción, el local limpio con excelente espacio, equipales para poder disfrutar tu torta cómodamente, atención rápida, desde la llegada, la salsa especiada, donde es muy agradable al olfato, invitando a…"
  },
  {
   "n": "Héctor H Rivera Villafaña",
   "m": "Local Guide · 167 reseñas",
-  "t": "Excelentes tortas, como las recordaba de antaño, el verdadero sabor de la torta ahogada, vivo muy retirado de la colonia del Fresno, pero por comerlas nuevamente me daré mis vueltas, gracias!!!",
-  "r": "Gracias Hector te esperamos con nuevas promociones"
+  "t": "Excelentes tortas, como las recordaba de antaño, el verdadero sabor de la torta ahogada, vivo muy retirado de la colonia del Fresno, pero por comerlas nuevamente me daré mis vueltas, gracias!!!"
  },
  {
   "n": "Sergio Arturo Garcia Aguayo",
   "m": "1 reseña",
-  "t": "Excelente sabor y presentación 100% recomendado. Además del servicio que es muy bueno. Cáiganle, lo mejor de la colonia el fresno",
-  "r": "Gracias Arturo con gusto te esperamos la próxima ves"
+  "t": "Excelente sabor y presentación 100% recomendado. Además del servicio que es muy bueno. Cáiganle, lo mejor de la colonia el fresno"
  },
  {
   "n": "janina rodriguez",
   "m": "1 reseña",
-  "t": "Excelente las salsas, muy amable el personal, lugar limpio y acogedor, precios accesibles. Sin duda volveré",
-  "r": "Gracias Janina te esperamos pronto"
+  "t": "Excelente las salsas, muy amable el personal, lugar limpio y acogedor, precios accesibles. Sin duda volveré"
  },
  {
   "n": "PACHECO RODRIGUEZ DANIELA",
   "m": "2 reseñas",
-  "t": "Me encantaron las Tortas!! Están deliciosas.. la Salsa riquísima, tacos y agua 🤤🤤 Super recomendadas!…",
-  "r": "Gracias Daniela recuerda preguntar por nuestras promociones. Saludos"
+  "t": "Me encantaron las Tortas!! Están deliciosas.. la Salsa riquísima, tacos y agua 🤤🤤 Super recomendadas!…"
  },
  {
   "n": "Linsay Cruz",
   "m": "3 reseñas",
-  "t": "La salsa muy deliciosa",
-  "r": "Con gusto te esperamos nuevamente"
+  "t": "La salsa muy deliciosa"
  },
  {
   "n": "Ana Gutierrez",
   "m": "3 reseñas",
-  "t": "Muy rico todo",
-  "r": "Gracias Ana no olvides preguntar por nuestras ahogadas especiales"
+  "t": "Muy rico todo"
  }
 ];
-$("#railRev").innerHTML = REVIEWS.map(r => `<article class="rcard"><div class="who">${r.n}</div><div class="meta">${r.m} · Google Maps</div><p>${r.t}</p><div class="own"><b>Respuesta del propietario</b>${r.r}</div></article>`).join("");
-carousel($("#railRev"));
+const card = r => `<article class="rcard"><div class="who">${r.n}</div><div class="meta">${r.m} · Google Maps</div><p>${r.t}</p></article>`;
+const cards = REVIEWS.map(card).join("");
+$("#track").innerHTML = cards + cards;
+
 $("#gmaps").href = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
 
 /* Radar */
