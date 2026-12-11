@@ -180,13 +180,27 @@ textarea{min-height:76px;resize:vertical}
 .steps{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px;counter-reset:s}
 .steps li{counter-increment:s;display:flex;align-items:center;gap:10px;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
 .steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;background:var(--r);color:#fff;font:400 20px/32px "Lilita One";text-align:center}
+/* RECETA DE LA ABUELA */
+.abuela{background:var(--r);color:#fff;text-align:center;border-top:6px solid var(--rd);border-bottom:6px solid var(--rd)}
+.abuela .title{background:var(--y);color:var(--r);box-shadow:0 6px 0 var(--y2);transform:rotate(1.5deg)}
+.abuela p{font-size:18px;margin:0 auto 16px;max-width:30em}
+.abuela p b{color:var(--y)}
+.seals{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.seal{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:6px 16px;font-family:"Lilita One";font-size:19px;box-shadow:3px 3px 0 var(--ink)}
+.seal:nth-child(odd){transform:rotate(-2deg)}.seal:nth-child(even){transform:rotate(2deg)}
+/* CARNES */
+.carnes{margin:22px 0 4px;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:5px 5px 0 var(--ink)}
+.carnes h3{font-size:28px;color:var(--r);margin-bottom:6px}
+.carnes p{margin:0 0 12px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--y);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-family:"Lilita One";font-size:20px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <header class="hero" id="inicio">
-  <h1 class="sr">Ahogadas el Chino — tortas ahogadas y tacos a domicilio en el Fresno, Guadalajara</h1>
+  <h1 class="sr">Ahogadas el Chino — tortas ahogadas y tacos con la receta de la abuela, a domicilio en el Fresno, Guadalajara</h1>
   <video id="vid" src="torta.mp4" poster="poster.jpg" autoplay loop playsinline preload="auto" width="480" height="854"></video>
   <button class="snd" id="snd" type="button" aria-pressed="false">🔊 Toca para activar el sonido</button>
 </header>
@@ -198,6 +212,13 @@ textarea{min-height:76px;resize:vertical}
   <p class="dom">🛵 Te la llevamos a tu casa</p>
   <div class="go"><a class="btn red" href="#menu">Pedir a domicilio</a></div>
 </section>
+<section class="band abuela" id="receta">
+  <div class="wrap">
+    <h2 class="title">La receta de la abuela</h2>
+    <p>Las tortas del Chino se hacen con <b>la receta de su abuela</b>: un sabor único y especial que no vas a encontrar en otro lado.</p>
+    <div class="seals"><span class="seal">Todo hecho del día</span><span class="seal">100% natural</span></div>
+  </div>
+</section>
 <section class="band" id="menu">
   <div class="wrap">
     <h2 class="title">Menú</h2>
@@ -207,6 +228,11 @@ textarea{min-height:76px;resize:vertical}
       <li>Pon tu nombre y tu dirección</li>
       <li>Se abre WhatsApp: dale Enviar y listo</li>
     </ol>
+    <div class="carnes">
+      <h3>Escoge tu carne</h3>
+      <p>Para tortas, tacos dorados con carne y tacos blandos:</p>
+      <div class="chips"><span>Carnitas</span><span>Buche</span><span>Cachete</span><span>Panza</span><span>Lengua</span></div>
+    </div>
     <div id="list"></div>
     <div class="postre">¡Pregunta por postres!</div>
     <div class="go"><button class="btn red" type="button" data-open>🛵 Pedir a domicilio</button></div>
@@ -291,8 +317,8 @@ textarea{min-height:76px;resize:vertical}
         <label><input type="radio" name="pay" value="Efectivo" checked> Efectivo</label>
         <label><input type="radio" name="pay" value="Transferencia"> Transferencia</label>
       </div>
-      <label for="fNote">¿Cómo las quieres?</label>
-      <textarea id="fNote" placeholder="Ej. 2 bien ahogadas, 1 media ahogada, sin cebolla"></textarea>
+      <label for="fNote">¿De qué carne y cómo las quieres?</label>
+      <textarea id="fNote" placeholder="Ej. 2 tortas de carnitas bien ahogadas, 1 de lengua media ahogada, 3 tacos blandos de buche"></textarea>
       <p class="err" id="err" role="alert"></p>
       <a class="btn wa send" id="send" href="#" target="_blank" rel="noopener">Mandar pedido por WhatsApp</a>
       <p class="note"><b>Se abre WhatsApp con tu pedido ya escrito: dale Enviar para que le llegue al Chino.</b></p>
@@ -311,16 +337,13 @@ const HOURS = "Horario por confirmar";
 const MAPS = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
 const MENU = [
   {cat:"Pa' comer", items:[
-    {id:"torta", n:"Torta ahogada", d:"Birote salado, carnitas y salsa a tu gusto", p:75},
-    {id:"tds", n:"Taco dorado sencillo", p:10},
-    {id:"tdc", n:"Taco dorado c/carne", p:15},
-    {id:"tb", n:"Taco blando", p:22}]},
+    {id:"torta", n:"Torta ahogada", d:"Birote salado y la carne que quieras, con la receta de la abuela", p:75},
+    {id:"tds", n:"Taco dorado sencillo", d:"Sin carne", p:10},
+    {id:"tdc", n:"Taco dorado c/carne", d:"De la carne que quieras", p:15},
+    {id:"tb", n:"Taco blando", d:"Tortilla recién hecha, de la carne que quieras", p:22}]},
   {cat:"Pa' tomar", items:[
     {id:"ref", n:"Refresco", p:28},
-    {id:"agua", n:"Agua de temporada", d:"½ litro", p:25},
-    {id:"cb", n:"Cerveza botella", p:35},
-    {id:"c14", n:"Cerveza ¼", p:28},
-    {id:"cl", n:"Cerveza Light", p:45}]}
+    {id:"agua", n:"Agua de temporada", d:"½ litro", p:25}]}
 ];
 /* ============================================ */
 
