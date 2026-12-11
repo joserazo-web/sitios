@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IYARI · Clase de prueba</title>
+<meta name="claude:search" content="Landing mobile de IYARI yoga y pilates en Jardines de la Paz, Guadalajara. Estetica vintage con aire indu en verde profundo, lavanda y crema, titulos Faculty Glyphic y un hero full-bleed con ilustracion de Ganesha. Muestra clases, eventos y preguntas frecuentes, y permite agendar una clase de prueba eligiendo la fecha en un calendario que se envia por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Paleta: verde #1E5546, lavanda #D2AFE2, crema #F9FAF0. Titulos Faculty Glyphic, cuerpo Inter. Reglas entre secciones. Hero full-bleed con ilustracion. */
+:root{--green:#1E5546;--green2:#2C6655;--cream:#FBFBFA;--cream2:#F1F1F0;--lila:#D2AFE2;--lilaInk:#8A5EA6;--soft:#5E6A5C;--line:#DCDCD8;--lineD:rgba(249,250,240,.26)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--green)}
+body{background:var(--cream);color:var(--green);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;max-width:460px;margin:0 auto;overflow-x:hidden}
+h1,h2,h3{font-family:'Faculty Glyphic',Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:.005em}
+img{display:block;max-width:100%}
+.kick{font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--lilaInk)}
+.sec{}
+.breeze{position:fixed;inset:-20%;z-index:40;pointer-events:none;background:url('images/breeze.jpg') center/cover no-repeat;mix-blend-mode:multiply;opacity:.55;animation:breeze 11s ease-in-out infinite alternate;will-change:transform}
+@keyframes breeze{from{transform:translate3d(-6%,-3%,0) rotate(-3.2deg) scale(1.08)}to{transform:translate3d(6.5%,3.5%,0) rotate(3.4deg) scale(1.17)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="breeze" aria-hidden="true"></div>
+
+<!-- HERO full-bleed -->
+<section>
+<style>
+.hero{position:relative;min-height:90vh;display:flex;flex-direction:column;background:#1E5546 url('images/hero-art.jpg') top center/cover no-repeat}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:48%;z-index:1;background:linear-gradient(180deg,#1E5546 0%,rgba(30,85,70,.9) 26%,rgba(30,85,70,0) 100%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:36%;z-index:1;background:linear-gradient(0deg,#1E5546 2%,rgba(30,85,70,.82) 24%,rgba(30,85,70,0) 100%)}
+.hero-top{position:relative;z-index:2;padding:26px 24px 0;text-align:center}
+.hero-top .logo{width:120px;margin:0 auto 16px;filter:brightness(0) invert(1);opacity:.96}
+.hero-top .kick{color:#E7D4EE;display:block;margin-bottom:12px}
+.hero-top h1{font-size:clamp(40px,12.5vw,56px);color:var(--cream);line-height:1;text-shadow:0 2px 20px rgba(26,48,38,.5)}
+.hero-top h1 em{font-style:normal;color:var(--lila)}
+.hero-sp{flex:1}
+.hero-bot{position:relative;z-index:2;padding:0 24px 30px;text-align:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--lila);color:var(--green);font-family:'Faculty Glyphic',serif;font-size:17px;padding:14px 30px;border-radius:3px;border:1.5px solid var(--green);text-decoration:none;box-shadow:none}
+</style>
+<div class="hero">
+  <div class="hero-top">
+    <img class="logo" src="images/logo.png" alt="iyari">
+    <span class="kick">Yoga &amp; Pilates · Guadalajara</span>
+    <h1>El yoga se<br><em>adapta</em> a ti</h1>
+  </div>
+  <div class="hero-sp"></div>
+  <div class="hero-bot"><a class="cta open-booking" href="#agenda">Agenda tu clase de prueba</a></div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<section>
+<style>
+.mq{background:var(--cream);color:var(--green);overflow:hidden;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mq .track{display:inline-flex;align-items:center;white-space:nowrap;animation:scroll 26s linear infinite}
+.mq .chip{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--green);border-radius:3px;padding:8px 16px;margin:0 7px;font-family:'Faculty Glyphic',serif;font-size:16px;color:var(--green)}
+.mq .chip b{color:var(--lilaInk);font-size:12px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+<div class="mq"><div class="track">
+  <span class="chip">Yoga <b>✦</b></span><span class="chip">Pilates <b>✦</b></span><span class="chip">Terapéutico <b>✦</b></span><span class="chip">Consciente <b>✦</b></span><span class="chip">Todas las edades <b>✦</b></span>
+  <span class="chip">Yoga <b>✦</b></span><span class="chip">Pilates <b>✦</b></span><span class="chip">Terapéutico <b>✦</b></span><span class="chip">Consciente <b>✦</b></span><span class="chip">Todas las edades <b>✦</b></span>
+</div></div>
+</section>
+
+<!-- VEN COMO ESTAS -->
+<section class="sec">
+<style>
+.vce{padding:42px 24px 34px;text-align:center}
+.vce h2{font-size:clamp(28px,7.5vw,34px);color:var(--green)}
+.vce p{font-size:15px;color:var(--soft);margin-top:12px;max-width:30ch;margin-left:auto;margin-right:auto}
+.vce .ph{margin-top:26px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.vce .ph img{width:100%;height:300px;object-fit:cover}
+</style>
+<div class="vce">
+  <h2>Ven como estás hoy</h2>
+  <p>Sin ser flexible, sin experiencia, a cualquier edad. Aquí no compites con nadie.</p>
+  <div class="ph"><img src="images/group.jpg" alt="Clase en grupo en IYARI"></div>
+</div>
+</section>
+
+<!-- 3 CLASES -->
+<section class="sec">
+<style>
+.clz{padding:34px 24px 36px}
+.clz .kick{text-align:center;display:block;margin-bottom:24px}
+.c{padding:20px 0;border-top:1px solid var(--line)}
+.c:last-child{border-bottom:1px solid var(--line)}
+.c h3{font-size:25px;color:var(--lilaInk);display:flex;align-items:baseline;gap:10px}
+.c h3 .n{font-family:'Inter';font-size:12px;font-weight:600;color:var(--soft);letter-spacing:.1em}
+.c p{font-size:14px;color:var(--soft);margin-top:4px}
+</style>
+<div class="clz">
+  <span class="kick">Nuestras clases</span>
+  <div class="c"><h3><span class="n">01</span> Yoga</h3><p>Dinámico, inicial y multinivel. Fuerza y fluidez a tu ritmo.</p></div>
+  <div class="c"><h3><span class="n">02</span> Yoga Terapéutico</h3><p>Para la espalda, una lesión o recuperar movilidad. Suave y guiado.</p></div>
+  <div class="c"><h3><span class="n">03</span> Pilates</h3><p>Control, postura y centro. En grupo y sin prisa.</p></div>
+</div>
+</section>
+
+<!-- HORARIOS -->
+<section class="sec">
+<style>
+.hor{padding:40px 24px 36px}
+.hor .kick{text-align:center;display:block;margin-bottom:6px}
+.hor h2{text-align:center;font-size:clamp(26px,7vw,32px);margin-bottom:22px;color:var(--green)}
+.day{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:start}
+.day:last-child{border-bottom:1px solid var(--line)}
+.day .dl{font-family:'Faculty Glyphic',serif;font-size:16px;color:var(--green);padding-top:5px}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill2{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;font-size:12px;line-height:1}
+.pill2.yo{background:#EEE2F0}
+.pill2.gr{background:#E4EDE6}
+.pill2 .nm{color:var(--green);font-weight:600}
+.pill2 .hr{color:var(--soft)}
+.dots{display:inline-flex;gap:2.5px}
+.dots i{width:5px;height:5px;border-radius:50%;background:#CBC8CE;display:block}
+.dots i.on{background:var(--lilaInk)}
+.leg{display:flex;justify-content:center;gap:16px;margin-top:20px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.cerr{text-align:center;font-size:12px;color:var(--soft);margin-top:10px;font-style:italic}
+</style>
+<div class="hor">
+  <span class="kick">Clases semanales</span>
+  <h2>Horarios</h2>
+  <div class="day"><div class="dl">Lunes</div><div class="pills"><span class="pill2 yo"><span class="nm">Yoga Dinámico</span><span class="hr">9:30 am</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span></div></div>
+  <div class="day"><div class="dl">Martes</div><div class="pills"><span class="pill2 gr"><span class="nm">Yoga Terapéutico</span><span class="hr">8:00 am</span><span class="dots"><i class="on"></i><i></i><i></i></span></span><span class="pill2 gr"><span class="nm">Pilates</span><span class="hr">6:15 pm</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="pill2 gr"><span class="nm">Yoga Terapéutico</span><span class="hr">8:00 pm</span><span class="dots"><i class="on"></i><i></i><i></i></span></span></div></div>
+  <div class="day"><div class="dl">Miércoles</div><div class="pills"><span class="pill2 yo"><span class="nm">Yoga Inicial</span><span class="hr">8:00 am</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></span><span class="pill2 yo"><span class="nm">Yoga Dinámico</span><span class="hr">9:30 am</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="pill2 yo"><span class="nm">Yoga Inicial</span><span class="hr">6:30 pm</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></span><span class="pill2 yo"><span class="nm">Yoga Inicial</span><span class="hr">8:00 pm</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></span></div></div>
+  <div class="day"><div class="dl">Jueves</div><div class="pills"><span class="pill2 gr"><span class="nm">Yoga Terapéutico</span><span class="hr">8:00 am</span><span class="dots"><i class="on"></i><i></i><i></i></span></span><span class="pill2 gr"><span class="nm">Pilates</span><span class="hr">6:15 pm</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="pill2 gr"><span class="nm">Yoga Terapéutico</span><span class="hr">8:00 pm</span><span class="dots"><i class="on"></i><i></i><i></i></span></span></div></div>
+  <div class="day"><div class="dl">Viernes</div><div class="pills"><span class="pill2 yo"><span class="nm">Yoga Inicial</span><span class="hr">6:30 pm</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></span></div></div>
+  <div class="day"><div class="dl">Sábado</div><div class="pills"><span class="pill2 gr"><span class="nm">Pilates</span><span class="hr">8:00 am</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span><span class="pill2 yo"><span class="nm">Yoga Multinivel</span><span class="hr">9:15 am</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></span></div></div>
+  <div class="leg">
+    <span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span> Intensa</span>
+    <span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span> Moderada</span>
+    <span><span class="dots"><i class="on"></i><i></i><i></i></span> Suave</span>
+  </div>
+  <div class="cerr">Cerrado domingo</div>
+</div>
+</section>
+
+<!-- NOTICIAS -->
+<section class="sec">
+<style>
+.nw{padding:40px 0 36px}
+.nw .kick{text-align:center;display:block;margin-bottom:6px}
+.nw h2{text-align:center;font-size:clamp(26px,7vw,32px);margin-bottom:18px;color:var(--green)}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.slide{width:56%;max-width:220px;scroll-snap-align:center;flex:0 0 auto}
+.slide a{display:block;text-decoration:none;color:inherit}
+.slide img{width:100%;border-radius:14px;border:1px solid var(--line)}
+.slide .cap{font-size:11.5px;color:var(--soft);margin-top:8px;text-align:center;padding:0 2px;line-height:1.4}
+.slide .cap b{color:var(--lilaInk)}
+.nav2{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.nav2 button{border:1px solid var(--line);background:none;width:40px;height:40px;border-radius:50%;font-size:18px;color:var(--green);cursor:pointer}
+</style>
+<div class="nw">
+  <span class="kick">Noticias</span>
+  <h2>Lo más nuevo</h2>
+  <div class="car" id="car">
+    <div class="slide"><a href="https://wa.me/523334991989?text=Hola%2C%20me%20interesa%20el%20giveaway%20de%20Terapia%20de%20Sonido%20con%20Cuencos." target="_blank" rel="noopener">
+      <img src="images/news1.jpg" alt="Giveaway de Terapia de Sonido con Cuencos del Himalaya">
+      <div class="cap"><b>Giveaway</b> · Terapia de Sonido con Cuencos del Himalaya. 1 lugar de regalo.</div></a></div>
+    <div class="slide"><a href="https://wa.me/523334991989?text=Hola%2C%20me%20interesa%20el%20Yoga%20Infantil%20%28Peque%C3%B1os%20Ciclos%29." target="_blank" rel="noopener">
+      <img src="images/news2.jpg" alt="Yoga Infantil Pequeños Ciclos, 5 a 10 años">
+      <div class="cap"><b>Nuevo · Yoga Infantil</b> · Pequeños Ciclos (5–10 años). Ven a una clase de muestra.</div></a></div>
+  </div>
+  <div class="nav2"><button id="pv" aria-label="Anterior">&#8249;</button><button id="nx" aria-label="Siguiente">&#8250;</button></div>
+</div>
+<script>
+(function(){
+  var car=document.getElementById('car');
+  function step(d){var w=car.querySelector('.slide').getBoundingClientRect().width+14;car.scrollBy({left:d*w,behavior:'smooth'});}
+  document.getElementById('pv').onclick=function(){step(-1);};
+  document.getElementById('nx').onclick=function(){step(1);};
+  car.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+  car.tabIndex=0;
+})();
+</script>
+</section>
+
+<!-- TESTIMONIALES VERIFICADOS -->
+<section class="sec">
+<style>
+.tst{padding:42px 0 38px;border-top:1px solid var(--line)}
+.tst .kick{text-align:center;display:block;margin-bottom:6px}
+.tst h2{text-align:center;font-size:clamp(26px,7vw,32px);margin-bottom:6px;color:var(--green)}
+.tst .grev{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--soft);margin-bottom:20px}
+.tst .grev .gstar{color:#E6A700;letter-spacing:1px}
+.tcar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tcar::-webkit-scrollbar{display:none}
+.tcard{width:78%;max-width:300px;scroll-snap-align:center;flex:0 0 auto;border:1.5px solid var(--green);border-radius:3px;background:var(--cream);padding:20px 18px 18px;display:flex;flex-direction:column}
+.tcard .stars{color:#E6A700;font-size:14px;letter-spacing:2px;margin-bottom:10px}
+.tcard .q{font-size:14px;color:var(--green);line-height:1.55;flex:1}
+.tcard .who{display:flex;align-items:center;gap:9px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.tcard .av{width:34px;height:34px;border-radius:50%;background:var(--lila);color:var(--green);font-family:'Faculty Glyphic',serif;font-size:15px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tcard .nm{font-family:'Faculty Glyphic',serif;font-size:14px;color:var(--green);line-height:1.1}
+.tcard .vf{font-size:10.5px;color:var(--lilaInk);display:flex;align-items:center;gap:4px;margin-top:2px}
+.tnav{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.tnav button{border:1px solid var(--line);background:none;width:40px;height:40px;border-radius:50%;font-size:18px;color:var(--green);cursor:pointer}
+</style>
+<div class="tst">
+  <span class="kick">Reseñas verificadas</span>
+  <h2>Lo que dicen de nosotras</h2>
+  <div class="grev"><span class="gstar">★★★★★</span> 5.0 en Google</div>
+  <div class="tcar" id="tcar">
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“Practico yoga ahí desde hace más de tres años y siempre ha sido una experiencia muy grata. Las maestras enseñan con mucho amor y sobre todo cuidado del bienestar de quienes asistimos.”</p><div class="who"><span class="av">F</span><div><div class="nm">Fabiola Ocegueda</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“Es un lugar amplio y limpio, ofrece disciplinas para diferentes edades y los costos son accesibles. Tú solo te debes preocupar por llegar. Maestras altamente calificadas.”</p><div class="who"><span class="av">A</span><div><div class="nm">Alejandra Ontiveros</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“Un espacio muy bonito para practicar yoga. Si nunca has practicado, Alma te explica todo desde cero.”</p><div class="who"><span class="av">M</span><div><div class="nm">María Romero</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“Excelente lugar para practicar diferentes estilos de yoga. Se adapta para cualquier nivel.”</p><div class="who"><span class="av">D</span><div><div class="nm">Dulce María González</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“Excelente lugar para hacer yoga y meditar, especialmente para personas con poco tiempo de disponibilidad. Muy profesionales, lo recomiendo al 100%.”</p><div class="who"><span class="av">J</span><div><div class="nm">Jorge Lomelí</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+    <div class="tcard"><div class="stars">★★★★★</div><p class="q">“El lugar está súper bonito y las mejores clases de yoga que he tomado. Las maestras son súper buenas y te explican todo paso a paso.”</p><div class="who"><span class="av">Y</span><div><div class="nm">Yesica Rentería</div><div class="vf">✦ Reseña de Google</div></div></div></div>
+  </div>
+  <div class="tnav"><button id="tpv" aria-label="Anterior">&#8249;</button><button id="tnx" aria-label="Siguiente">&#8250;</button></div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('tcar');
+  function st(d){var w=c.querySelector('.tcard').getBoundingClientRect().width+14;c.scrollBy({left:d*w,behavior:'smooth'});}
+  document.getElementById('tpv').onclick=function(){st(-1);};
+  document.getElementById('tnx').onclick=function(){st(1);};
+})();
+</script>
+</section>
+
+<!-- FAQ -->
+<section class="sec">
+<style>
+.faq{padding:42px 24px 34px}
+.faq .kick{text-align:center;display:block;margin-bottom:6px}
+.faq h2{text-align:center;font-size:clamp(26px,7vw,32px);margin-bottom:20px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:16px 0;font-family:'Faculty Glyphic',serif;font-size:17px;color:var(--green);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:var(--lilaInk);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:'–'}
+.faq p{font-size:14px;color:var(--soft);padding:0 0 16px}
+</style>
+<div class="faq">
+  <span class="kick">Dudas</span>
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Necesito ser flexible o tener experiencia?</summary><p>No. Cada clase se adapta a tu nivel y a tu ritmo. Empiezas desde donde estás.</p></details>
+  <details><summary>¿Qué llevo a mi primera clase?</summary><p>Ropa cómoda y ganas. Nosotras ponemos tapetes y material.</p></details>
+  <details><summary>¿Es solo para mujeres?</summary><p>No, bienvenidos todos. Trabajamos con cuerpos de todas las edades.</p></details>
+  <details><summary>¿Cómo reservo mi clase de prueba?</summary><p>Elige tu fecha abajo y te confirmamos por WhatsApp. Puedes pagar clase suelta, paquete de prueba o mensual.</p></details>
+  <details><summary>¿Dónde están?</summary><p>C. Antonio Díaz de Solís 1183, Jardines de la Paz, Guadalajara.</p></details>
+</div>
+</section>
+
+<!-- CTA BANNER verde -->
+<section>
+<style>
+.ctab{background:var(--green);color:var(--cream);text-align:center;padding:52px 24px}
+.ctab h2{color:#fff;font-size:clamp(27px,7.5vw,36px)}
+.ctab p{opacity:.85;font-size:14px;margin:10px auto 22px;max-width:30ch}
+.ctab .cta{display:inline-flex;align-items:center;gap:8px;background:var(--lila);color:var(--green);font-family:'Faculty Glyphic',serif;font-size:17px;padding:14px 32px;border-radius:3px;border:1.5px solid var(--green);text-decoration:none;cursor:pointer}
+</style>
+<div class="ctab">
+  <h2>¿Lista para empezar?</h2>
+  <p>Agenda tu clase de prueba y te confirmamos horario por WhatsApp.</p>
+  <a class="cta open-booking" href="#">Agenda tu clase de prueba</a>
+</div>
+</section>
+
+<!-- MERCH -->
+<section class="sec">
+<style>
+.mh{background:#F4F0F0;padding:42px 0 38px}
+.mh .kick{text-align:center;display:block;margin-bottom:6px}
+.mh h2{text-align:center;font-size:clamp(26px,7vw,32px);margin-bottom:18px;color:var(--green)}
+.mcar{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 24px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mcar::-webkit-scrollbar{display:none}
+.mslide{width:58%;max-width:230px;scroll-snap-align:center;flex:0 0 auto}
+.mslide a{display:block;text-decoration:none;color:inherit}
+.mslide img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid rgba(70,82,61,.15);background:#fff}
+.mslide .nm{font-family:'Faculty Glyphic',serif;font-size:16px;color:var(--green);margin-top:10px;text-align:center}
+.mslide .pr{font-size:13px;color:var(--lilaInk);text-align:center;font-weight:600;margin-top:2px}
+.mnav{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.mnav button{border:1px solid rgba(70,82,61,.25);background:none;width:40px;height:40px;border-radius:50%;font-size:18px;color:var(--green);cursor:pointer}
+.mnote{text-align:center;font-size:11px;color:var(--soft);margin-top:12px;font-style:italic}
+</style>
+<div class="mh">
+  <span class="kick">Tienda</span>
+  <h2>Merch IYARI</h2>
+  <div class="mcar" id="mcar">
+    <div class="mslide"><a href="https://wa.me/523334991989?text=Hola%2C%20me%20interesa%20el%20Tote%20de%20IYARI." target="_blank" rel="noopener"><img src="images/merch1.jpg" alt="Tote de algodón IYARI"><div class="nm">Tote de algodón</div><div class="pr">$220</div></a></div>
+    <div class="mslide"><a href="https://wa.me/523334991989?text=Hola%2C%20me%20interesan%20los%20Sahumerios%20de%20IYARI." target="_blank" rel="noopener"><img src="images/merch2.jpg" alt="Sahumerios de copal"><div class="nm">Sahumerios de copal</div><div class="pr">$90</div></a></div>
+  </div>
+  <div class="mnav"><button id="mpv" aria-label="Anterior">&#8249;</button><button id="mnx" aria-label="Siguiente">&#8250;</button></div>
+  <div class="mnote">Productos y precios de ejemplo</div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('mcar');
+  function st(d){var w=c.querySelector('.mslide').getBoundingClientRect().width+14;c.scrollBy({left:d*w,behavior:'smooth'});}
+  document.getElementById('mpv').onclick=function(){st(-1);};
+  document.getElementById('mnx').onclick=function(){st(1);};
+})();
+</script>
+</section>
+
+<!-- MODAL AGENDA -->
+<div id="booking" class="modal" aria-hidden="true">
+<style>
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(20,30,24,.55)}
+.modal.open{display:flex}
+.sheet{background:var(--green);color:var(--cream);width:100%;max-width:460px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:30px 24px 40px;position:relative;box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+.sheet .x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.16);border:none;color:#fff;width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1;z-index:2}
+</style>
+<div class="sheet"><button class="x" id="xbook" aria-label="Cerrar">&times;</button>
+<style>
+.ag{background:transparent;color:var(--cream);padding:6px 0 0}
+.ag h2{text-align:center;font-size:clamp(28px,7.5vw,34px);color:#fff}
+.ag .lead{text-align:center;font-size:14px;opacity:.85;margin:8px auto 22px;max-width:30ch}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;margin-bottom:6px;opacity:.9}
+.f input,.f select{width:100%;font-family:'Inter';font-size:15px;padding:13px 14px;border:none;border-radius:12px;background:var(--cream);color:var(--green)}
+.f input:focus,.f select:focus{outline:2px solid var(--lila);outline-offset:0}
+.cal{background:var(--cream);border-radius:16px;padding:16px 14px;color:var(--green);margin:4px 0 16px}
+.cal .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal .hd b{font-family:'Faculty Glyphic',serif;font-size:17px;font-weight:400}
+.cal .nav{border:1px solid var(--line);background:none;width:30px;height:30px;border-radius:8px;font-size:16px;color:var(--green);cursor:pointer;line-height:1}
+.cal .dow,.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow span{text-align:center;font-size:11px;font-weight:600;color:var(--soft);padding-bottom:4px}
+.cal .grid button{aspect-ratio:1;border:none;background:none;border-radius:50%;font-family:'Inter';font-size:13.5px;color:var(--green);cursor:pointer}
+.cal .grid button:disabled{color:#C7CBBA;cursor:default}
+.cal .grid button.sel{background:var(--green);color:#fff;font-weight:600}
+.cal .grid .empty{visibility:hidden}
+.picked{text-align:center;font-size:13px;opacity:.9;margin:-6px 0 16px;min-height:18px}
+.picked b{color:var(--lila)}
+.wabtn{display:flex;justify-content:center;margin-top:4px}
+.wabtn a{display:inline-flex;align-items:center;gap:10px;background:var(--lila);color:var(--green);font-family:'Faculty Glyphic';font-size:17px;padding:15px 30px;border-radius:3px;border:1.5px solid var(--green);text-decoration:none;opacity:.5;pointer-events:none;transition:opacity .2s}
+.wabtn a.on{opacity:1;pointer-events:auto}
+.wabtn a svg{width:19px;height:19px}
+.hint{text-align:center;font-size:12px;opacity:.75;margin-top:14px}
+.hint a{color:var(--lila);text-decoration:none;font-weight:600}
+</style>
+<div class="ag">
+  <h2>Agenda tu clase de prueba</h2>
+  <p class="lead">Elige un día para consultar disponibilidad y te confirmamos por WhatsApp. La clase de prueba tiene costo (clase suelta o paquete de prueba).</p>
+  <div class="f"><label for="n">Tu nombre</label><input id="n" type="text" placeholder="¿Cómo te llamas?" autocomplete="name"></div>
+  <div class="f"><label for="i">¿Qué te interesa?</label><select id="i"><option>Yoga</option><option>Pilates</option><option>Yoga terapéutico</option><option>Aún no sé, oriéntame</option></select></div>
+  <div class="f"><label>Consulta disponibilidad</label>
+    <div class="cal">
+      <div class="hd"><button class="nav" id="prev" aria-label="Mes anterior">‹</button><b id="mlabel"></b><button class="nav" id="next" aria-label="Mes siguiente">›</button></div>
+      <div class="dow"><span>D</span><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <div class="f"><label for="h">Horario</label><select id="h"><option>Mañana</option><option>Tarde</option></select></div>
+  <p class="picked" id="picked"></p>
+  <div class="wabtn">
+    <a id="wa" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.5 5.248l-.999 3.648 3.998-1.043zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.074-.149-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      Enviar por WhatsApp
+    </a>
+  </div>
+  <p class="hint">O escríbenos directo al <a href="https://wa.me/523334991989" target="_blank" rel="noopener">33 3499 1989</a></p>
+</div>
+<script>
+(function(){
+  var MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var today=new Date(); today.setHours(0,0,0,0);
+  var view=new Date(today.getFullYear(),today.getMonth(),1);
+  var minMonth=new Date(today.getFullYear(),today.getMonth(),1);
+  var sel=null;
+  var grid=document.getElementById('grid'), mlabel=document.getElementById('mlabel'),
+      picked=document.getElementById('picked'), wa=document.getElementById('wa');
+  function render(){
+    mlabel.textContent=MESES[view.getMonth()].replace(/^./,function(c){return c.toUpperCase();})+' '+view.getFullYear();
+    var atMin=(view<=minMonth);
+    document.getElementById('prev').disabled=atMin;
+    document.getElementById('prev').style.opacity=atMin?.35:1;
+    grid.innerHTML='';
+    var first=new Date(view.getFullYear(),view.getMonth(),1).getDay();
+    var days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(var e=0;e<first;e++){var s=document.createElement('span');s.className='empty';grid.appendChild(s);}
+    for(var d=1;d<=days;d++){
+      var date=new Date(view.getFullYear(),view.getMonth(),d);
+      var b=document.createElement('button'); b.type='button'; b.textContent=d;
+      if(date<today||date.getDay()===0){b.disabled=true;}
+      else{(function(date){b.onclick=function(){sel=date;render();update();};})(date);}
+      if(sel&&date.getTime()===sel.getTime())b.className='sel';
+      grid.appendChild(b);
+    }
+  }
+  function update(){
+    if(sel){picked.innerHTML='Elegiste: <b>'+DIAS[sel.getDay()]+' '+sel.getDate()+' de '+MESES[sel.getMonth()]+'</b>';}
+    build();
+  }
+  function build(){
+    var n=document.getElementById('n').value.trim();
+    var i=document.getElementById('i').value, h=document.getElementById('h').value;
+    if(!sel){wa.classList.remove('on');wa.href='#';return;}
+    var fecha=DIAS[sel.getDay()]+' '+sel.getDate()+' de '+MESES[sel.getMonth()];
+    var s=n?('Hola, soy '+n+'. '):'Hola. ';
+    var m=s+'Quiero tomar una clase de prueba en IYARI el '+fecha+' por la '+h.toLowerCase()+'. Me interesa: '+i+'. ¿Me confirmas disponibilidad y costo?';
+    wa.href='https://wa.me/523334991989?text='+encodeURIComponent(m);
+    wa.classList.add('on');
+  }
+  document.getElementById('prev').onclick=function(){if(view>minMonth){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();}};
+  document.getElementById('next').onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();};
+  ['n','i','h'].forEach(function(id){document.getElementById(id).addEventListener('input',build);document.getElementById(id).addEventListener('change',build);});
+  render();
+})();
+</script>
+</div></div>
+<script>
+(function(){
+  var modal=document.getElementById('booking');
+  function openM(e){if(e)e.preventDefault();modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+  function closeM(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+  document.querySelectorAll('.open-booking').forEach(function(b){b.addEventListener('click',openM);});
+  document.getElementById('xbook').addEventListener('click',closeM);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeM();});
+})();
+</script>
+
+<!-- FOOTER -->
+<section>
+<style>
+footer{background:linear-gradient(180deg,#F4F0F0 0%,#EADDEF 52%,var(--lila) 100%);text-align:center;padding:60px 0 0}
+.fbig{font-family:'Faculty Glyphic',serif;font-size:clamp(54px,18vw,92px);line-height:.92;color:var(--green);letter-spacing:-.01em}
+.fct2{margin-top:24px;font-size:12.5px;color:var(--green);opacity:.82;line-height:1.6}
+.fct2 a{color:var(--lilaInk);text-decoration:none;font-weight:600}
+.bigwm{width:100%;display:block;margin-top:34px;margin-bottom:0;filter:brightness(0) invert(21%) sepia(31%) saturate(615%) hue-rotate(79deg) brightness(93%) contrast(89%);opacity:.9}
+</style>
+<footer>
+  <div class="fct2">C. Antonio Díaz de Solís 1183 · Jardines de la Paz, Guadalajara<br>
+    <a href="https://instagram.com/iyarigdl" target="_blank" rel="noopener">@iyarigdl</a> · <a href="https://wa.me/523334991989" target="_blank" rel="noopener">WhatsApp 33 3499 1989</a></div>
+  <img class="bigwm" src="images/logo.png" alt="iyari">
+</footer>
+</section>
+
+</body>
+</html>
